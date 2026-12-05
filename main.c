@@ -1,0 +1,187 @@
+#include <stdio.h>
+
+
+void addition(long long x, long long y) {
+  printf("The Addition of two digits is : %lld\n", x + y);
+}
+
+
+void substraction(long long x, long long y) {
+  printf("The substraction of two digits is : %lld\n", x - y);
+}
+
+
+void multiply(long long x, long long y) {
+  printf("The multiplication of two digits is : %lld\n", x * y);
+}
+
+
+void division(long long x, long long y) {
+  if (y == 0) {
+    printf("Error, Division by zero not possible!\n");
+    return;
+  }
+  printf("The division of two digits is : %f\n", (double)x / y);
+}
+
+void basicmath() {
+  long long a, b;
+  int valid;
+  char op;
+
+  do {
+    valid = 1;
+    printf("Enter A Digit:  \n");
+
+    if (scanf("%lld", &a) != 1) {
+      printf("Invalid Digit, Try again!\n");
+      valid = 0;
+    }
+    while (getchar() != '\n');
+
+  } while (valid == 0);
+
+  do {
+    valid = 1;
+    printf("Enter The Second Digit:  \n");
+
+    if (scanf("%lld", &b) != 1) {
+      printf("Invalid Digit, Try again!\n");
+      valid = 0;
+    }
+    while (getchar() != '\n');
+
+
+  } while (valid == 0);
+
+  do {
+    valid = 1;
+    printf("Enter an operator, (+,-,*,/)\n");
+    scanf("%c", &op);
+    if (op != '+' && op != '-' && op != '*' && op != '/') {
+      printf("Invalid Operator, Try again\n");
+      valid = 0;
+    }
+    while (getchar() != '\n');
+
+  } while (valid == 0);
+
+  switch (op) {
+  case '+':
+    addition(a, b);
+    break;
+
+  case '-':
+    substraction(a, b);
+    break;
+
+  case '*':
+    multiply(a, b);
+    break;
+
+  case '/':
+    division(a, b);
+    break;
+
+  default:
+    printf("Something went wrong!\n");
+    break;
+  }
+
+}
+double valueconversion() {
+  int v3;
+  double x;
+  do {
+    printf("Enter Your Value\n");
+    v3 = 1;
+    if (scanf("%lf", &x) != 1) {
+      printf("Invalid Input!");
+      v3 = 0;
+    }while (getchar() != '\n');
+
+  } while (v3 == 0);
+  return x;
+}
+
+void unitconversion() {
+  int choice;
+  double temp, Celsius, Fahrenheit, kelvin, Centimeter, Meter, Kilometer, Kilogram, Gram, Pound, Feet, Inches;
+  int v2;
+
+  do {
+    printf("What do you want to do?\n 1.Celsius Conversion\n 2.kelvin Conversion\n 3.Fahrenheit Conversion\n");
+    printf("4.Centimeter Conversion\n 5.Meter Conversion\n 6.Kilometer Conversion\n 7.Feet Conversion\n 8.Inch Conversion\n");
+    printf("9.Gram Conversion\n 10.Kilogram Conversion\n 11.Pound Conversion\n Choose from (1-11) for the choice!\n");
+    v2 = 1;
+    if (scanf("%d", &choice) != 1 || choice < 1 || choice > 11) {
+      printf("Invalid Input!, Try Again!\n");
+      v2 = 0;
+    }while (getchar() != '\n');
+
+  } while (v2 == 0);
+  switch (choice) {
+  case 1:
+    temp = valueconversion();
+    Fahrenheit = (temp * 9.0 / 5.0) + 32.0;
+    kelvin = temp + 273.15;
+    printf("%.2lf C = %.2lf F | %.2lf k\n", temp, Fahrenheit, kelvin);
+    break;
+
+  case 2:
+    temp = valueconversion();
+    Celsius = temp - 273.15;
+    Fahrenheit = (Celsius * 9.0 / 5.0) + 32.0;
+    printf("%.2lf k = %.2lf C | %.2lf F\n", temp, Celsius, Fahrenheit);
+    break;
+
+
+  case 3:
+    temp = valueconversion();
+    Celsius = (temp - 32.0) * 5.0 / 9.0;
+    kelvin = Celsius + 273.15;
+    printf("%.2lf F = %.2lf C | %.2lf K\n", temp, Celsius, kelvin);
+    break;
+
+  default:
+    printf("Coming Soon!\n");
+    break;
+  }
+}
+
+
+
+int main() {
+
+  int operation;
+  int v1;
+  do {
+    printf("What do you want to do?\n 1.Basic Calculator\n 2.Unit Conversion\n 3.Guessing game\n Enter from (1,2,3) for the choice!\n");
+    v1 = 1;
+    if (scanf("%d", &operation) != 1 || operation < 1 || operation > 3) {
+      printf("Invalid input! Try again!\n");
+      v1 = 0;
+    }while (getchar() != '\n');
+
+  } while (v1 == 0);
+
+  switch (operation) {
+
+  case 1:
+    basicmath();
+    break;
+
+  case 2:
+    unitconversion();
+    break;
+
+  case 3:
+    printf("Coming Soon!\n");
+    break;
+
+  default:
+    printf("Invalid!");
+    break;
+  }
+  return 0;
+}
