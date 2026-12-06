@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+void starting();
 
 void addition(long long x, long long y) {
   printf("The Addition of two digits is : %lld\n", x + y);
@@ -22,6 +22,29 @@ void division(long long x, long long y) {
     return;
   }
   printf("The division of two digits is : %f\n", (double)x / y);
+}
+
+void initialposition() {
+  int validd;
+  char ask;
+  do {
+    validd = 1;
+    printf("Do you wish to return to the starting menu? (Y/N)\n");
+    scanf("%c", &ask);
+    if (ask != 'Y' && ask != 'N') {
+      printf("Please choose from Y or N\n");
+      validd = 0;
+    }while (getchar() != '\n');
+
+  } while (validd == 0);
+
+  switch (ask) {
+  case 'Y':
+    starting();
+    break;
+  case 'N':
+    break;
+  }
 }
 
 void basicmath() {
@@ -69,18 +92,21 @@ void basicmath() {
   switch (op) {
   case '+':
     addition(a, b);
+    initialposition();
     break;
 
   case '-':
     substraction(a, b);
+    initialposition();
     break;
-
   case '*':
     multiply(a, b);
+    initialposition();
     break;
 
   case '/':
     division(a, b);
+    initialposition();
     break;
 
   default:
@@ -126,6 +152,7 @@ void unitconversion() {
     Fahrenheit = (temp * 9.0 / 5.0) + 32.0;
     kelvin = temp + 273.15;
     printf("%.2lf C = %.2lf F | %.2lf k\n", temp, Fahrenheit, kelvin);
+    initialposition();
     break;
 
   case 2:
@@ -133,14 +160,15 @@ void unitconversion() {
     Celsius = temp - 273.15;
     Fahrenheit = (Celsius * 9.0 / 5.0) + 32.0;
     printf("%.2lf k = %.2lf C | %.2lf F\n", temp, Celsius, Fahrenheit);
+    initialposition();
     break;
-
 
   case 3:
     temp = valueconversion();
     Celsius = (temp - 32.0) * 5.0 / 9.0;
     kelvin = Celsius + 273.15;
     printf("%.2lf F = %.2lf C | %.2lf K\n", temp, Celsius, kelvin);
+    initialposition();
     break;
 
   case 4:
@@ -149,7 +177,8 @@ void unitconversion() {
     Kilometer = temp / 100000;
     Inches = temp / 2.54;
     Feet = temp / 30.48;
-    printf("%.2lf cm = %2.lf m | %.2lf km | %.2lf inch | %.2lf ft\n", temp, Meter, Kilometer, Inches, Feet);
+    printf("%.2lf cm = %2.lf m | %.6lf km | %.2lf inch | %.2lf ft\n", temp, Meter, Kilometer, Inches, Feet);
+    initialposition();
     break;
 
   case 5:
@@ -158,7 +187,8 @@ void unitconversion() {
     Kilometer = temp / 1000;
     Inches = temp * 39.3701;
     Feet = temp * 3.28084;
-    printf("%.2lf m = %.2lf cm | %.2lf km | %.2lf inch | %.2lf ft\n", temp, Centimeter, Kilometer, Inches, Feet);
+    printf("%.2lf m = %.2lf cm | %.5lf km | %.2lf inch | %.2lf ft\n", temp, Centimeter, Kilometer, Inches, Feet);
+    initialposition();
     break;
 
   case 6:
@@ -168,6 +198,7 @@ void unitconversion() {
     Inches = temp * 39370.1;
     Feet = temp * 3280.84;
     printf("%.2lf km = %.2lf cm | %.2lf m | %.2lf inch | %.2lf ft\n", temp, Centimeter, Meter, Inches, Feet);
+    initialposition();
     break;
 
   case 8:
@@ -176,7 +207,8 @@ void unitconversion() {
     Meter = temp * 0.0254;
     Kilometer = temp / 39370.1;
     Feet = temp / 12;
-    printf("%.2lf inch = %.2lf cm | %.2lf m | %.2lf km | %.2lf ft\n", temp, Centimeter, Meter, Kilometer, Feet);
+    printf("%.2lf inch = %.2lf cm | %.2lf m | %.7lf km | %.2lf ft\n", temp, Centimeter, Meter, Kilometer, Feet);
+    initialposition();
     break;
 
   case 7:
@@ -185,14 +217,16 @@ void unitconversion() {
     Meter = temp * 0.3048;
     Kilometer = temp / 3280.84;
     Inches = temp * 12;
-    printf("%.2lf ft = %.2lf cm | %.2lf m | %.2lf km | %.2lf inch\n", temp, Centimeter, Meter, Kilometer, Inches);
+    printf("%.2lf ft = %.2lf cm | %.2lf m | %.5lf km | %.2lf inch\n", temp, Centimeter, Meter, Kilometer, Inches);
+    initialposition();
     break;
 
   case 9:
     temp = valueconversion();
     Kilogram = temp / 1000;
     Pound = temp / 453.592;
-    printf("%.2lf g = %.2lf kg | %.2lf lbs\n", temp, Kilogram, Pound);
+    printf("%.2lf g = %.5lf kg | %.5lf lbs\n", temp, Kilogram, Pound);
+    initialposition();
     break;
 
   case 10:
@@ -200,15 +234,16 @@ void unitconversion() {
     Gram = temp * 1000;
     Pound = temp * 2.20462;
     printf("%.2lf kg = %.2lf g | %.2lf lbs\n", temp, Gram, Pound);
+    initialposition();
     break;
 
   case 11:
     temp = valueconversion();
     Gram = temp * 453.592;
     Kilogram = temp / 2.20462;
-    printf("%.2lf lbs = %.2lf g | %.2lf kg\n", temp, Gram, Kilogram);
+    printf("%.2lf lbs = %.2lf g | %.3lf kg\n", temp, Gram, Kilogram);
+    initialposition();
     break;
-
 
   default:
     printf("Coming Soon!\n");
@@ -216,16 +251,13 @@ void unitconversion() {
   }
 }
 
-
-
-int main() {
-
+void starting() {
   int operation;
   int v1;
   do {
-    printf("What do you want to do?\n 1.Basic Calculator\n 2.Unit Conversion\n 3.Guessing game\n Enter from (1,2,3) for the choice!\n");
+    printf("What do you want to do?\n 1.Basic Calculator\n 2.Unit Conversion\n 3.Guessing game\n 4.Exit\n Enter from (1,2,3,4) for the choice!\n");
     v1 = 1;
-    if (scanf("%d", &operation) != 1 || operation < 1 || operation > 3) {
+    if (scanf("%d", &operation) != 1 || operation < 1 || operation > 4) {
       printf("Invalid input! Try again!\n");
       v1 = 0;
     }while (getchar() != '\n');
@@ -244,11 +276,22 @@ int main() {
 
   case 3:
     printf("Coming Soon!\n");
+    initialposition();
     break;
+
+  case 4:
+    break;
+
 
   default:
     printf("Invalid!");
     break;
   }
+
+}
+
+int main() {
+  starting();
+
   return 0;
 }
