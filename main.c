@@ -143,6 +143,73 @@ void unitconversion() {
     printf("%.2lf F = %.2lf C | %.2lf K\n", temp, Celsius, kelvin);
     break;
 
+  case 4:
+    temp = valueconversion();
+    Meter = temp / 100;
+    Kilometer = temp / 100000;
+    Inches = temp / 2.54;
+    Feet = temp / 30.48;
+    printf("%.2lf cm = %2.lf m | %.2lf km | %.2lf inch | %.2lf ft\n", temp, Meter, Kilometer, Inches, Feet);
+    break;
+
+  case 5:
+    temp = valueconversion();
+    Centimeter = temp * 100;
+    Kilometer = temp / 1000;
+    Inches = temp * 39.3701;
+    Feet = temp * 3.28084;
+    printf("%.2lf m = %.2lf cm | %.2lf km | %.2lf inch | %.2lf ft\n", temp, Centimeter, Kilometer, Inches, Feet);
+    break;
+
+  case 6:
+    temp = valueconversion();
+    Centimeter = temp * 100000;
+    Meter = temp * 1000;
+    Inches = temp * 39370.1;
+    Feet = temp * 3280.84;
+    printf("%.2lf km = %.2lf cm | %.2lf m | %.2lf inch | %.2lf ft\n", temp, Centimeter, Meter, Inches, Feet);
+    break;
+
+  case 8:
+    temp = valueconversion();
+    Centimeter = temp * 2.54;
+    Meter = temp * 0.0254;
+    Kilometer = temp / 39370.1;
+    Feet = temp / 12;
+    printf("%.2lf inch = %.2lf cm | %.2lf m | %.2lf km | %.2lf ft\n", temp, Centimeter, Meter, Kilometer, Feet);
+    break;
+
+  case 7:
+    temp = valueconversion();
+    Centimeter = temp * 30.48;
+    Meter = temp * 0.3048;
+    Kilometer = temp / 3280.84;
+    Inches = temp * 12;
+    printf("%.2lf ft = %.2lf cm | %.2lf m | %.2lf km | %.2lf inch\n", temp, Centimeter, Meter, Kilometer, Inches);
+    break;
+
+  case 9:
+    temp = valueconversion();
+    Kilogram = temp / 1000;
+    Pound = temp / 453.592;
+    printf("%.2lf g = %.2lf kg | %.2lf lbs\n", temp, Kilogram, Pound);
+    break;
+
+  case 10:
+    temp = valueconversion();
+    Gram = temp * 1000;
+    Pound = temp * 2.20462;
+    printf("%.2lf kg = %.2lf g | %.2lf lbs\n", temp, Gram, Pound);
+    break;
+
+  case 11:
+    temp = valueconversion();
+    Gram = temp * 453.592;
+    Kilogram = temp / 2.20462;
+    printf("%.2lf lbs = %.2lf g | %.2lf kg\n", temp, Gram, Kilogram);
+    break;
+
+
   default:
     printf("Coming Soon!\n");
     break;
