@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+
 void starting();
 
 void addition(long long x, long long y) {
@@ -6,7 +8,7 @@ void addition(long long x, long long y) {
 }
 
 
-void substraction(long long x, long long y) {
+void subtraction(long long x, long long y) {
   printf("The substraction of two digits is : %lld\n", x - y);
 }
 
@@ -30,7 +32,14 @@ void initialposition() {
   do {
     validd = 1;
     printf("Do you wish to return to the starting menu? (Y/N)\n");
-    scanf("%c", &ask);
+    scanf(" %c", &ask);
+    if (ask == 'y') {
+      ask = 'Y';
+    }
+    if (ask == 'n') {
+      ask = 'N';
+    }
+
     if (ask != 'Y' && ask != 'N') {
       printf("Please choose from Y or N\n");
       validd = 0;
@@ -43,6 +52,7 @@ void initialposition() {
     starting();
     break;
   case 'N':
+    exit(0);
     break;
   }
 }
@@ -80,7 +90,7 @@ void basicmath() {
   do {
     valid = 1;
     printf("Enter an operator, (+,-,*,/)\n");
-    scanf("%c", &op);
+    scanf(" %c", &op);
     if (op != '+' && op != '-' && op != '*' && op != '/') {
       printf("Invalid Operator, Try again\n");
       valid = 0;
@@ -96,7 +106,7 @@ void basicmath() {
     break;
 
   case '-':
-    substraction(a, b);
+    subtraction(a, b);
     initialposition();
     break;
   case '*':
@@ -177,7 +187,7 @@ void unitconversion() {
     Kilometer = temp / 100000;
     Inches = temp / 2.54;
     Feet = temp / 30.48;
-    printf("%.2lf cm = %2.lf m | %.6lf km | %.2lf inch | %.2lf ft\n", temp, Meter, Kilometer, Inches, Feet);
+    printf("%.2lf cm = %.2lf m | %.6lf km | %.2lf inch | %.2lf ft\n", temp, Meter, Kilometer, Inches, Feet);
     initialposition();
     break;
 
@@ -253,40 +263,37 @@ void unitconversion() {
 
 void starting() {
   int operation;
-  int v1;
+
   do {
     printf("What do you want to do?\n 1.Basic Calculator\n 2.Unit Conversion\n 3.Guessing game\n 4.Exit\n Enter from (1,2,3,4) for the choice!\n");
-    v1 = 1;
-    if (scanf("%d", &operation) != 1 || operation < 1 || operation > 4) {
-      printf("Invalid input! Try again!\n");
-      v1 = 0;
-    }while (getchar() != '\n');
+    scanf("%d", &operation);
+    while (getchar() != '\n');
 
-  } while (v1 == 0);
+    switch (operation) {
 
-  switch (operation) {
+    case 1:
+      basicmath();
+      break;
 
-  case 1:
-    basicmath();
-    break;
+    case 2:
+      unitconversion();
+      break;
 
-  case 2:
-    unitconversion();
-    break;
+    case 3:
+      printf("Coming Soon!\n");
+      initialposition();
+      break;
 
-  case 3:
-    printf("Coming Soon!\n");
-    initialposition();
-    break;
-
-  case 4:
-    break;
+    case 4:
+      printf("Exiting...\n");
+      break;
 
 
-  default:
-    printf("Invalid!");
-    break;
-  }
+    default:
+      printf("Invalid Input!\n");
+      break;
+    }
+  } while (operation != 4);
 
 }
 
